@@ -673,6 +673,194 @@ The pointer parameter lets the function modify the caller's variable. The local 
 
 ---
 
+### 14.2 Static Memory Allocation vs Dynamic Memory Allocation
+
+Consider the following examples:
+
+Fixed-size array:
+
+int arr[5];
+
+This creates an array with exactly 5 integer elements. Its size is determined when the array is declared.
+
+Dynamic array:
+
+int n;
+cin >> n;
+
+int* arr = new int[n];
+
+This creates an integer array whose size is determined at runtime, based on the user's input.
+
+The key difference is that dynamic memory allocation allows the program to decide how much memory it needs while running.
+
+### 14.3 The new Operator
+
+The new operator requests memory from the heap and returns its memory address.
+
+Example:
+
+int* p = new int;
+
+*p = 100;
+
+cout << *p;
+
+Output:
+
+100
+
+Step by step:
+
+new int requests enough memory to store one integer.
+
+It returns the address of that memory location.
+
+int* p stores the returned address.
+
+*p = 100 stores the value 100 at that memory location.
+
+cout << *p accesses and outputs the stored value.
+
+You can also initialise the value directly:
+
+int* p = new int(100);
+
+cout << *p;
+
+### 14.4 Dynamically Allocating an Array
+
+You can use new[] to allocate an array dynamically.
+
+int n = 5;
+
+int* arr = new int[n];
+
+This allocates memory for 5 integers.
+
+You can access and modify its elements using array indexing:
+
+arr[0] = 10;
+arr[1] = 20;
+arr[2] = 30;
+arr[3] = 40;
+arr[4] = 50;
+
+for (int i = 0; i < n; i++)
+{
+    cout << arr[i] << endl;
+}
+
+Output:
+
+10
+20
+30
+40
+50
+
+Although arr is a pointer, C++ allows you to use array indexing syntax with it.
+
+In fact:
+
+arr[i]
+
+is equivalent to:
+
+*(arr + i)
+
+Both expressions access the element at index i.
+
+### 14.5 The delete Operator
+
+Memory allocated using new should be released using delete when it is no longer needed.
+
+For a single dynamically allocated variable:
+
+int* p = new int(100);
+
+cout << *p;
+
+delete p;
+
+For a dynamically allocated array, use delete[]:
+
+int* arr = new int[5];
+
+// Use the array
+
+delete[] arr;
+
+IMPORTANT: Match the allocation and deallocation operators correctly.
+
+Allocation
+
+Deallocation
+
+new int
+
+delete p;
+
+new int[n]
+
+delete[] arr;
+
+Using delete instead of delete[] for an array results in undefined behavior.
+
+After deleting dynamically allocated memory, the pointer still contains its old address, but that memory is no longer valid to access.
+
+A good practice is:
+
+delete[] arr;
+arr = nullptr;
+
+nullptr represents a null pointer. It helps prevent accidentally using the old address.
+
+### 14.6 Complete Example: User-Defined Array Size
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+
+    cout << "Enter the array size: ";
+    cin >> n;
+
+    int* arr = new int[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter a number: ";
+        cin >> arr[i];
+    }
+
+    cout << "Your numbers are:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << endl;
+    }
+
+    delete[] arr;
+    arr = nullptr;
+
+    return 0;
+}
+
+This program:
+
+Asks the user how many elements the array should contain.
+
+Dynamically allocates memory for the requested number of integers.
+
+Uses a loop to receive the values.
+
+Uses another loop to print the values.
+
+Releases the allocated memory using delete[].
+
 # 15. Structures (`struct`)
 
 A **structure** groups related variables, potentially of different data types, under one custom type. Use `struct` when several pieces of information belong together.
