@@ -831,6 +831,18 @@ Uses another loop to print the values.
 
 Releases the allocated memory using delete[].
 
+## 14.7 Pointer Conversion with `reinterpret_cast`
+
+`reinterpret_cast` performs a low-level type conversion, such as converting one pointer type into another pointer type.
+
+```cpp
+int pointValue = 100;
+int *pointerInt = &pointValue;
+char *pointerChar = reinterpret_cast<char *>(pointerInt);
+```
+
+**This is very important as you'll use this for binary file manipulation later on**
+
 # 15. Structures (`struct`)
 
 A **structure** groups related variables, potentially of different data types, under one custom type. Use `struct` when several pieces of information belong together.
@@ -1025,9 +1037,57 @@ cout << binary_out;
 fin.close();
 ```
 
+( if the value is not in binary, you might need to reinterpret_cast<char*>, refer to 14.7 for more information)
+
 If the write and read both succeed on a compatible system, this outputs `33`.
 
 Raw binary representations of integers can vary across systems due to differences such as byte order and integer representation. This example is suitable for demonstrating binary file operations within a compatible environment.
+
+---
+
+# 18. `stringstream` and String Splitting
+
+`stringstream` allows a string to be treated as an input/output stream. It is commonly used to:
+
+- parse numbers from a string
+- split words by spaces
+- split strings by a chosen delimiter together with `getline()`
+
+Include the header:
+
+```cpp
+#include <sstream>
+
+string text = "18 3.14 Hello";
+
+stringstream ss(text);
+
+int age;
+double pi;
+string word;
+
+ss >> age >> pi >> word;
+
+```
+
+Besides that, you can also use stringstream to split between commas
+```
+cout << age << endl;   // 18
+cout << pi << endl;    // 3.14
+cout << word << endl;  // Hello
+
+string exampleSentence = "Apple,Banana,Orange,Grape";
+
+istringstream iss(exampleSentence);
+
+string fruit;
+
+while (getline(iss, fruit, ','))
+{
+    cout << fruit << endl;
+}
+
+```
 
 ---
 
