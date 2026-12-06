@@ -1,399 +1,285 @@
-# C++ Beginner Introduction
+# C++ Revision Notes
 
-> A beginner-friendly introduction to the basic concepts covered in `tutorial.cpp`.
+A readable revision guide based on the supplied C++ reference code. Each section explains the key vocabulary, what the code does, and when the feature is useful.
 
----
+## 1. Output
 
-## 0. Basic Structure of a C++ Program
-
-A basic C++ program usually looks like this:
+**Output** means displaying information on the screen.
 
 ```cpp
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
-using namespace std;
-
-int main()
-{
-    // Your code goes here
-    return 0;
-}
+cout << "Hello World" << endl;
 ```
 
-### What do these lines mean?
+| Term | Explanation |
+|---|---|
+| `cout` | The standard output stream. It sends information to the console. |
+| `<<` | The insertion operator. It sends data into `cout`. |
+| `endl` | Ends the current line and flushes the output stream. |
+| `;` | Marks the end of a C++ statement. |
 
-- `#include <iostream>` provides console input and output with `cin` and `cout`.
-- `#include <fstream>` provides file streams for reading and writing files.
-- `#include <vector>` provides the `vector` container.
-- `#include <string>` provides `string`.
-- `using namespace std;` lets you write `cout`, `cin`, `string`, `vector`, and other standard-library names without prefixing them with `std::`.
-
-> **IMPORTANT:** Most statements end with `;`. Some lines, such as `if`, `for`, and function declarations, introduce a block and do not end with a semicolon at that point.
-
----
-
-# 1. Output
-
-We can use `cout` to output something to the console.
-
-```cpp
-cout << "hello world";
-```
-
-You can output variables as well:
+You can output text, variables, and expressions:
 
 ```cpp
 int age = 18;
-cout << age;
+cout << "Age: " << age << endl;
 ```
 
-## Multiple outputs and new lines
+## 2. Data Types and Variables
 
-Connect multiple outputs using `<<`.
+A **variable** is a named storage location that holds a value. A **data type** determines what kind of value the variable can store.
 
 ```cpp
-cout << "My age is " << age << endl;
-cout << "Hello" << endl;
-cout << "World";
+int age = 20;
+double price = 3.14;
+char grade = 'A';
+string message = "hello";
+bool passed = true;
 ```
-
-`endl` moves output to a new line. It also flushes the output stream.
-
----
-
-# 2. Data Types and Variables
-
-A **variable** stores a value. The code introduces these types:
 
 | Data type | Meaning | Example |
 |---|---|---|
-| `int` | Integer | `20` |
-| `double` | Decimal / floating-point number | `3.14` |
-| `char` | A single character | `'A'` |
-| `string` | A sequence of characters | `"hello123"` |
-| `bool` | `true` or `false` | `true` |
+| `int` | Integer, a whole number | `int count = 10;` |
+| `double` | Decimal number with double precision | `double price = 3.14;` |
+| `char` | A single character, written with single quotes | `char letter = 'A';` |
+| `string` | A sequence of characters, written with double quotes | `string name = "Alex";` |
+| `bool` | A Boolean value: `true` or `false` | `bool valid = true;` |
 
-## Declaring a variable
-
-```cpp
-type variableName = value;
-```
-
-Examples from the code:
+### Updating a variable
 
 ```cpp
-int newVariable = 20;
-string newVariable2 = "hello123";
+int number = 20;
+
+number = 21;       // Assigns 21 to number
+number = 60 * 5;   // Assigns 300 to number
+number = number + 1;
+number += 1;       // Short form of number = number + 1
 ```
 
-## Changing a variable's value
+The operators `+=`, `-=`, `*=`, and `/=` update a variable using an arithmetic operation.
+
+## 3. Input
+
+**Input** means receiving information from the user.
 
 ```cpp
-newVariable = 21;
-newVariable = 60 * 5;
-newVariable = newVariable + 1;
-newVariable += 1;
+int inputValue;
+cin >> inputValue;
 ```
 
-`newVariable += 1;` is shorthand for adding 1 to the current value. The same pattern works with other arithmetic operators, such as `-=`, `*=`, and `/=`.
-
-A string variable can also be reassigned:
-
-```cpp
-newVariable2 = "no hello";
-```
-
----
-
-# 3. Input
-
-Use `cin` to receive input from the user. `cin` uses `>>`, while `cout` uses `<<`.
-
-```cpp
-int inputVal = 0;
-cin >> inputVal;
-cout << inputVal;
-```
-
-A complete example:
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main()
-{
-    int inputVal = 0;
-    cin >> inputVal;
-    cout << inputVal;
-    return 0;
-}
-```
-
-If the user enters `25`, the program outputs `25`.
-
----
-
-# 4. Comparisons and `if-else`
-
-Comparison operators used in the code:
-
-| Operator | Meaning |
+| Term | Explanation |
 |---|---|
-| `==` | Equal to |
-| `!=` | Not equal to |
-| `<` | Less than |
-| `>` | Greater than |
-| `<=` | Less than or equal to |
-| `>=` | Greater than or equal to |
+| `cin` | The standard input stream. It reads data typed into the console. |
+| `>>` | The extraction operator. It extracts input and stores it in a variable. |
 
-> **IMPORTANT:** `==` compares two values. `=` assigns a value to a variable.
+Example:
 
-For example:
+```cpp
+int age;
+cout << "Enter your age: ";
+cin >> age;
+```
+
+`cin >>` reads input separated by whitespace. For a full line of text, use `getline()` instead.
+
+## 4. If, Else If, Else, and Comparisons
+
+A **conditional statement** runs different code depending on whether a condition is true or false.
 
 ```cpp
 int test = 67;
 
-if (test == 67)
-{
-    cout << "test is 67";
+if (test == 67) {
+    // Runs when test equals 67
 }
-else if (test == 68)
-{
-    cout << "test is 68";
+else if (test == 68) {
+    // Runs when the first condition is false
+    // and test equals 68
 }
-else if (test == 69)
-{
-    cout << "test is 69";
-}
-else if (test == 70)
-{
-    cout << "test is 70";
-}
-else
-{
-    cout << "test is not 67, 68, 69, or 70";
+else {
+    // Runs when none of the earlier conditions are true
 }
 ```
 
-The conditions are checked from top to bottom. Once a condition is true, its block runs and the remaining branches are skipped.
+### Comparison operators
 
-A comparison produces a Boolean result. When a Boolean is printed with the default stream settings, `true` normally appears as `1` and `false` as `0`.
+| Operator | Meaning | Example |
+|---|---|---|
+| `==` | Equal to | `a == b` |
+| `!=` | Not equal to | `a != b` |
+| `>` | Greater than | `a > b` |
+| `<` | Less than | `a < b` |
+| `>=` | Greater than or equal to | `a >= b` |
+| `<=` | Less than or equal to | `a <= b` |
 
----
+**Important:** `=` assigns a value. `==` compares two values.
 
-# 5. Strings
+### Logical operators
 
-A `string` stores a sequence of characters.
+| Operator | Meaning                            |
+| -------- | ---------------------------------- |
+| `&&`     | AND. Both conditions must be true. |
+| \|\|     |                                    |
+| `!`      | NOT. Reverses a Boolean condition. |
 
-```cpp
-string testString = "banana";
-```
+## 5. Strings
 
-## 5.1 Concatenation
-
-Use `+` to join strings.
-
-```cpp
-testString = testString + " yes";
-cout << testString;
-```
-
-## 5.2 String length
-
-Use `.length()` to get the number of characters.
+A **string** is a sequence of characters. C++ provides the `string` type through the `<string>` header.
 
 ```cpp
-string word = "Hello";
-cout << word.length();
+string text = "banana";
 ```
 
-Output:
+### Common string operations
 
-```text
-5
-```
+#### Concatenation
 
-## 5.3 Accessing individual characters
-
-Use an index:
+**Concatenation** means joining strings together.
 
 ```cpp
-string testString = "banana";
-cout << testString[3];
+string text = "hello";
+text = text + " world";  // "hello world"
 ```
 
-Output:
+#### Length
 
-```text
-a
-```
-
-String indexing starts at `0`. For `"banana"`, the indexes are `0` through `5`. The last character is at index `length - 1`.
-
-## 5.4 Substrings
-
-Use `substr(startingPosition, length)`:
+`length()` returns the number of characters in the string.
 
 ```cpp
-string testString = "banana";
-cout << testString.substr(2, 4);
+int stringLength = text.length();
 ```
 
-Output:
+#### Accessing a character
 
-```text
-nana
-```
-
-The first argument is the starting index, and the second argument is the number of characters to take.
-
----
-
-# 6. Characters and ASCII
-
-The code introduces `char` and the relationship between characters and ASCII codes.
-
-ASCII assigns numeric codes to common characters. For example:
+Use square brackets and an index to access one character.
 
 ```cpp
-cout << char(65);
+char selectedChar = text[3];
 ```
 
-Output:
+String indexing starts at **0**. For `"banana"`:
 
-```text
-A
-```
+| Index | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Character | b | a | n | a | n | a |
 
-You can convert a character to its integer code:
+Therefore, `text[3]` is `'a'`.
+
+#### Substring
+
+A **substring** is a smaller section taken from a string.
 
 ```cpp
-cout << int('A');
+string part = text.substr(2, 4);
 ```
 
-Output:
+`substr(start, length)` means:
+- `start`: the index where extraction begins.
+- `length`: the maximum number of characters to take.
 
-```text
-65
-```
+For `"banana"`, `text.substr(2, 4)` produces `"nana"`.
 
-A `char` can also be incremented:
+## 6. Characters and ASCII
+
+A `char` stores one character.
 
 ```cpp
-char incChar = 'A';
-cout << ++incChar;
+char letter = 'A';
 ```
 
-Output:
-
-```text
-B
-```
-
-`++incChar` increments the character value before it is output. ASCII is a character encoding standard; the familiar ASCII range is 0 to 127.
-
----
-
-# 7. `for` Loops
-
-A `for` loop repeats a block of code.
+**ASCII** is a character-encoding system that assigns numeric codes to characters.
 
 ```cpp
-for (initialisation; condition; update)
-{
-    // code to repeat
+char asciiChar = char(65);  // 'A'
+int asciiValue = int('A');  // 65
+```
+
+You can increment a character:
+
+```cpp
+char letter = 'A';
+++letter;  // Becomes 'B'
+```
+
+### Useful ASCII values from the reference
+
+| Character             | ASCII value |
+| --------------------- | ----------: |
+| Null character `'\0'` |           0 |
+| Space `' '`           |          32 |
+| `'.'`                 |          46 |
+| `'0'`                 |          48 |
+| `'A'`                 |          65 |
+| `'a'`                 |          97 |
+
+**Remember:** The character `'0'` has ASCII value 48. It is different from the integer `0`.
+
+## 7. For Loops
+
+A **loop** repeats a block of code.
+
+A `for` loop is commonly used when the number of repetitions is known.
+
+```cpp
+for (int i = 0; i < 20; i++) {
+    // Repeated operation
 }
 ```
 
-Example based on the code:
+The three parts inside the parentheses are:
 
-```cpp
-for (int i = 0; i < 20; i++)
-{
-    cout << i << endl;
-}
-```
+1. **Initialisation:** `int i = 0` runs once before the loop begins.
+2. **Condition:** `i < 20` is checked before each repetition.
+3. **Update:** `i++` runs after each repetition.
 
-This prints the integers from `0` through `19`.
+`i++` increases `i` by 1.
 
-The three parts are:
+In this example, the loop runs with `i` taking the values 0 through 19, for a total of 20 repetitions.
 
-- `int i = 0`: initialisation, performed once.
-- `i < 20`: condition checked before each iteration.
-- `i++`: increment `i` after each iteration.
+## 8. While Loops
 
----
-
-# 8. `while` Loops
-
-A `while` loop repeats its block as long as its condition is true.
+A `while` loop repeats as long as its condition remains true.
 
 ```cpp
 int j = 0;
 
-while (j < 5)
-{
-    cout << j << endl;
+while (j != 3) {
     j++;
 }
 ```
 
-This prints `0` through `4`.
+Execution:
+1. Check whether `j != 3`.
+2. If true, execute the loop body.
+3. Increase `j` by 1.
+4. Check the condition again.
 
-In the uploaded code, the example is `while (j < 0)` with `j` starting at `0`, so the body runs zero times. The condition is false immediately.
+The loop stops when `j` becomes 3.
 
-> **IMPORTANT:** Ensure that the loop can eventually stop. If the condition stays true forever, the program can enter an infinite loop.
+**Important:** Make sure the loop can eventually reach a condition that is false. Otherwise, you may create an infinite loop.
 
----
+### `break` and `continue`
 
-# 9. Arrays
+- `break` immediately exits the nearest loop.
+- `continue` skips the rest of the current repetition and moves to the next repetition.
 
-An array stores multiple elements of the same type. Its size is fixed when declared.
+## 9. Arrays
+
+An **array** stores multiple values of the same data type under one variable name. Each element is accessed using an index.
 
 ```cpp
 string cars[4];
-```
 
-This creates space for four strings.
-
-## 9.1 Assigning and accessing values
-
-```cpp
 cars[0] = "car";
 cars[1] = "carrr";
 cars[2] = "carrrrrr";
-cars[3] = "carrrrrrrr";
-
-cout << cars[2];
 ```
 
-Output:
+The array has space for four strings. Its valid indexes are `0`, `1`, `2`, and `3`.
 
-```text
-carrrrrr
-```
-
-In the original code, `cars[3]` is not assigned before use. Assign a value before relying on that element.
-
-## Array indexing starts at 0
-
-For `string cars[4]`, valid indexes are `0`, `1`, `2`, and `3`. There is no valid `cars[4]`.
-
-The last valid index is:
-
-```text
-array size - 1
-```
-
-For example, `string cars[4]` has **4 elements**, with indexes `0`, `1`, `2`, and `3`. Therefore, its last valid index is `4 - 1 = 3`. The array size counts how many elements exist, while the index counts from `0`. Accessing `cars[4]` is out of bounds and causes undefined behavior in C++.
-
-## 9.2 Initialising an array directly
+### Initialising an array
 
 ```cpp
-string car_in_another_way[] = {
+string cars[] = {
     "car",
     "carrr",
     "carrrr",
@@ -401,665 +287,549 @@ string car_in_another_way[] = {
 };
 ```
 
-The compiler determines the number of elements from the initialiser.
+The compiler can determine the array size from the number of initial values.
 
-## 9.3 Character arrays
-
-The code demonstrates three ways to initialise character arrays:
-
-```cpp
-char charA[10] = {'B', 'e', 'i', 'J', 'i', 'n', 'g'};
-char charB[10] = "BeiJing";
-char charC[10] = {"BeiJing"};
-```
-
-These are character arrays with space for 10 `char` elements. When a character array is initialised from a string literal, space is needed for the terminating null character `'\0'` as well as the visible characters.
-
-## 9.4 Changing an array value
+### Changing an element
 
 ```cpp
 cars[0] = "carr";
-cout << cars[0];
 ```
 
-Array elements can be changed after declaration.
+This replaces the first element.
 
-## 9.5 Filling memory with `memset()`
+### Character arrays
 
-The code includes `<cstring>` to use `memset()`:
+A **character array** stores individual characters.
 
 ```cpp
-char charA[10] = {'B', 'e', 'i', 'J', 'i', 'n', 'g'};
-memset(charA, 'k', sizeof(charA));
+char name[10] = {'B', 'e', 'i', 'J', 'i', 'n', 'g'};
+char city[10] = "BeiJing";
 ```
 
-`memset(destination, value, numberOfBytes)` fills the specified number of bytes with the given byte value. Here, every byte in `charA` is set to the byte representation of `'k'`, so the array no longer contains `"BeiJing"`.
+A C-style string stored in a character array ends with a null character, `'\0'`. The string literal form adds this terminator automatically, so the array must have enough space for it.
 
-Use `memset()` carefully. It works byte by byte, so it is most straightforward for character buffers and setting memory to zero. It is generally not the right way to assign an arbitrary nonzero integer value to every element of an integer array.
-
----
-
-# 10. Finding the Size of an Array
-
-For a built-in array, `sizeof()` gives the number of bytes occupied by the object.
+### Filling an array with `memset`
 
 ```cpp
-string cars[4];
-cout << sizeof(cars) / sizeof(cars[0]);
+char letters[10];
+memset(letters, 'k', sizeof(letters));
 ```
 
-For a built-in array, this division gives the number of elements because the total array size is divided by the size of one element.
+`memset()` fills a block of memory with a repeated byte value.
 
-> **Correction to the code comment:** `sizeof()` reports **bytes**, not bits.
+- First argument: starting address of the memory.
+- Second argument: value to fill with.
+- Third argument: number of bytes to fill.
 
-This technique applies to built-in arrays in the scope where the array type and size are known. It does not work the same way for a `vector` or a pointer.
+`sizeof(letters)` gives the total size of the array in bytes.
 
----
+`memset()` is declared in `<cstring>`. It is most straightforward for setting memory to zero or repeating a byte value. For general array initialisation, a loop or standard container is often clearer.
 
-# 11. Multidimensional Arrays
+### Finding an array's length
 
-An array can have more than one dimension.
+```cpp
+int length = sizeof(cars) / sizeof(cars[0]);
+```
+
+- `sizeof(cars)` gives the total number of bytes occupied by the array.
+- `sizeof(cars[0])` gives the number of bytes occupied by one element.
+- Dividing them gives the number of elements.
+
+This method works for a built-in array in the scope where it is an actual array. It does not work the same way after the array has decayed into a pointer.
+
+### Two-dimensional arrays
+
+A **2D array** stores data in rows and columns.
 
 ```cpp
 string letters[2][4];
+
 letters[0][1] = "hi";
-cout << letters[0][1];
 ```
 
-This creates a 2-row by 4-column array. Both indexes start at `0`.
+Here:
+- `2` is the number of rows.
+- `4` is the number of columns.
+- `letters[0][1]` refers to row 0, column 1.
 
-```text
-        Column
-        0    1    2    3
-      ┌────┬────┬────┬────┐
-Row 0 │    │ hi │    │    │
-      ├────┼────┼────┼────┤
-Row 1 │    │    │    │    │
-      └────┴────┴────┴────┘
-```
+## 10. Functions and Variable Scope
 
----
+A **function** is a named block of code that performs a task. Functions help organise a program and avoid repeating code.
 
-# 12. Functions
-
-A function groups code that can be called when needed. It may take inputs called **parameters** and may return a value.
-
-Functions in the uploaded code are declared before `main()`.
-
-## 12.1 A `void` function
+### Function with no return value
 
 ```cpp
-void returnUserName(string userName)
-{
-    cout << "the user is " << userName;
+void returnUserName(string userName) {
+    // Function body
 }
 ```
 
 - `void` means the function does not return a value.
+- `returnUserName` is the function name.
 - `string userName` is a parameter.
-- Calling `returnUserName("theUser101");` prints `the user is theUser101`.
 
-## 12.2 A function that returns `bool`
+A **parameter** is a variable listed in the function definition. An **argument** is the actual value supplied when the function is called.
 
 ```cpp
-bool isOdd(int Value)
-{
-    return (Value % 2 == 1);
+returnUserName("theUser101");
+```
+
+### Function that returns a Boolean
+
+```cpp
+bool isOdd(int value) {
+    return (value % 2 != 0);
 }
 ```
 
-The `%` operator gives the remainder after division. For non-negative integers, `Value % 2 == 1` is true when the number is odd.
+- `bool` means the function returns `true` or `false`.
+- `%` is the modulus operator. It gives the remainder after division.
+- An integer is odd when dividing it by 2 leaves a remainder other than 0.
 
-Example:
-
-```cpp
-cout << isOdd(22);
-```
-
-Output:
-
-```text
-0
-```
-
-The function returns a Boolean value, which is printed as `0` or `1` by default.
-
-## 12.3 A function that returns an integer
+### Function that returns an integer
 
 ```cpp
-int Squared(int Value)
-{
-    return (Value * Value);
+int squared(int value) {
+    return value * value;
 }
 ```
 
-Example:
+The function returns the square of the supplied number.
+
+### Function that returns a string
 
 ```cpp
-cout << Squared(22);
-```
-
-Output:
-
-```text
-484
-```
-
-## 12.4 A function that returns a string
-
-```cpp
-string First3Letter(string userName)
-{
+string first3Letter(string userName) {
     return userName.substr(0, 3);
 }
 ```
 
-Example:
+This returns up to the first three characters of the supplied string.
+
+### Calling functions and storing results
 
 ```cpp
-cout << First3Letter("testName");
+bool oddResult = isOdd(22);
+int squareResult = squared(22);
+string firstThree = first3Letter("testName");
 ```
 
-Output:
+The returned value can be stored in a variable.
 
-```text
-tes
-```
+### Local variables
 
-The function returns the first three characters when the input contains at least three characters.
-
-## 12.5 Calling a function
-
-A function definition explains what it does. A function call runs it.
+A **local variable** is declared inside a function or block. It can only be accessed within its scope.
 
 ```cpp
-returnUserName("theUser101");
-cout << isOdd(22) << endl;
-cout << Squared(22) << endl;
-cout << First3Letter("testName") << endl;
-```
-
----
-
-# 13. Local and Global Variables
-
-A **local variable** is declared inside a function or block and is only accessible within its scope.
-
-For example, the variable `i` declared in this loop is only available inside the loop:
-
-```cpp
-for (int i = 0; i < 2; i++)
-{
-    cout << i;
+for (int i = 0; i < 2; i++) {
+    int localVariable = i;
 }
-// Using i here would cause an error.
 ```
 
-A **global variable** is declared outside functions, usually near the top of the file. The uploaded code declares:
+`localVariable` exists only inside the loop body.
+
+### Global variables
+
+A **global variable** is declared outside all functions. It can be accessed by functions and blocks after its declaration, subject to normal scope rules.
 
 ```cpp
 int globalCount = 67;
+
+int main() {
+    int result = globalCount + 20;
+}
 ```
 
-It can be accessed in `main()` and other functions after its declaration, subject to normal scope and visibility rules:
+Global variables remain available throughout the program's execution. Use them carefully because many parts of a program can change the same value.
+
+## 11. Pointers
+
+A **pointer** is a variable that stores the memory address of another variable.
+
+### Address-of operator `&`
+
+The `&` operator obtains the memory address of a variable.
 
 ```cpp
-cout << globalCount + 20;
+int value = 10;
+int *address = &value;
 ```
 
-Output:
+- `int *` declares a pointer to an integer.
+- `&value` obtains the address of `value`.
+- `address` stores that address.
 
-```text
-87
-```
+### Dereference operator `*`
 
----
-
-# 14. Pointers and Memory Addresses
-
-A pointer stores a memory address.
+The `*` operator accesses the value stored at the address held by a pointer. This is called **dereferencing**.
 
 ```cpp
-int storeVal = 10;
-int *Address = &storeVal;
+int storedValue = *address;
 ```
 
-- `&storeVal` obtains the address of `storeVal`.
-- `int *Address` declares a pointer to an integer.
-- `Address` contains the address.
-- `*Address` dereferences the pointer to access the value stored at that address.
+If `address` points to `value`, then `*address` accesses the value of `value`.
 
-Example:
+### Changing a variable through a pointer
 
 ```cpp
-cout << *Address;
-```
-
-Output:
-
-```text
-10
-```
-
-Printing `Address` itself displays an address representation, which varies between program runs and systems.
-
-## 14.1 Using a pointer to change a variable inside a function
-
-The code defines this function:
-
-```cpp
-void changeValue(int *p)
-{
+void changeValue(int *p) {
     *p = 32;
 }
-```
 
-It can be called like this:
-
-```cpp
-int p = 0;
-changeValue(&p);
-cout << p;  // 32
-```
-
-Step by step:
-
-1. `&p` passes the memory address of the variable `p`.
-2. The function parameter `int *p` receives that address.
-3. `*p = 32` follows the address and changes the original variable's value.
-4. When the function returns, the original variable has the value `32`.
-
-The pointer parameter lets the function modify the caller's variable. The local parameter named `p` inside the function is separate from the variable named `p` in `main()`, even though they have the same name.
-
----
-
-### 14.2 Static Memory Allocation vs Dynamic Memory Allocation
-
-Consider the following examples:
-
-Fixed-size array:
-```cpp
-int arr[5];
-```
-
-This creates an array with exactly 5 integer elements. Its size is determined when the array is declared.
-
-Dynamic array:
-
-```cpp
-int n;
-cin >> n;
-
-int* arr = new int[n];
-```
-
-This creates an integer array whose size is determined at runtime, based on the user's input.
-
-The key difference is that dynamic memory allocation allows the program to decide how much memory it needs while running.
-
-### 14.3 Dynamically Allocating an Array
-
-You can use new[] to allocate an array dynamically.
-```cpp
-int n = 5;
-
-int* arr = new int[n];
-```
-This allocates memory for 5 integers.
-
-You can access and modify its elements using array indexing:
-```cpp
-arr[0] = 10;
-arr[1] = 20;
-arr[2] = 30;
-arr[3] = 40;
-arr[4] = 50;
-
-for (int i = 0; i < n; i++)
-{
-    cout << arr[i] << endl;
-}
-```
-Output:
-```cpp
-10
-20
-30
-40
-50
-```
-Although arr is a pointer, C++ allows you to use array indexing syntax with it.
-
-In fact:
-```cpp
-arr[i]
-```
-is equivalent to:
-```cpp
-*(arr + i)
-```
-Both expressions access the element at index i.
-
-### 14.4 The delete Operator
-
-Memory allocated using new should be released using delete when it is no longer needed.
-
-For a single dynamically allocated variable:
-```cpp
-int* p = new int(100);
-
-cout << *p;
-
-delete p;
-```
-For a dynamically allocated array, use delete[]:
-```cpp
-int* arr = new int[5];
-
-// Use the array
-
-delete[] arr;
-```
-IMPORTANT: Match the allocation and deallocation operators correctly.
-
-Allocation
-
-Deallocation
-```cpp
-new int
-
-delete p;
-
-new int[n]
-
-delete[] arr;
-```
-Using delete instead of delete[] for an array results in undefined behavior.
-
-After deleting dynamically allocated memory, the pointer still contains its old address, but that memory is no longer valid to access.
-
-A good practice is:
-
-delete[] arr;
-arr = nullptr;
-
-nullptr represents a null pointer. It helps prevent accidentally using the old address.
-
-### 14.6 Complete Example: User-Defined Array Size
-```cpp
-#include <iostream>
-using namespace std;
-
-int main()
-{
-    int n;
-
-    cout << "Enter the array size: ";
-    cin >> n;
-
-    int* arr = new int[n];
-
-    for (int i = 0; i < n; i++)
-    {
-        cout << "Enter a number: ";
-        cin >> arr[i];
-    }
-
-    cout << "Your numbers are:" << endl;
-
-    for (int i = 0; i < n; i++)
-    {
-        cout << arr[i] << endl;
-    }
-
-    delete[] arr;
-    arr = nullptr;
-
-    return 0;
+int main() {
+    int number = 0;
+    changeValue(&number);
 }
 ```
 
-This program:
+The function receives the address of `number`. By changing `*p`, it changes the original variable.
 
-Asks the user how many elements the array should contain.
-
-Dynamically allocates memory for the requested number of integers.
-
-Uses a loop to receive the values.
-
-Uses another loop to print the values.
-
-Releases the allocated memory using delete[].
-
-## 14.7 Pointer Conversion with `reinterpret_cast`
-
-`reinterpret_cast` performs a low-level type conversion, such as converting one pointer type into another pointer type.
+### Pointer type conversion
 
 ```cpp
-int pointValue = 100;
-int *pointerInt = &pointValue;
-char *pointerChar = reinterpret_cast<char *>(pointerInt);
+int value = 100;
+int *pointerInt = &value;
+
+char *pointerChar =
+    reinterpret_cast<char *>(pointerInt);
 ```
 
-**This is very important as you'll use this for binary file manipulation later on**
+`reinterpret_cast` performs a low-level conversion between pointer types. It changes how the pointer is interpreted by the compiler. It does not convert the integer value 100 into a character.
 
-# 15. Structures (`struct`)
+Use this kind of conversion carefully. Reading memory through a different pointer type can involve alignment and type-access rules.
 
-A **structure** groups related variables, potentially of different data types, under one custom type. Use `struct` when several pieces of information belong together.
+### Function pointers
+
+A **function pointer** stores the address of a function.
 
 ```cpp
-struct Student
-{
-    string name;
-    int age;
-    double grade;
+int squared(int value) {
+    return value * value;
+}
+
+int (*function)(int) = squared;
+int result = function(3);
+```
+
+Read `int (*function)(int)` as: `function` is a pointer to a function that takes an `int` and returns an `int`.
+
+### Dynamic memory allocation
+
+**Dynamic memory allocation** means requesting memory while the program is running. It is useful when the required array size is only known during execution.
+
+```cpp
+int n = 33;
+int *array = new int[n];
+
+array[0] = 67;
+
+delete[] array;
+```
+
+| Syntax | Meaning |
+|---|---|
+| `new int[n]` | Dynamically creates an array of `n` integers. |
+| `delete[] array` | Releases the memory allocated for that array. |
+
+**Important:** Every dynamically allocated array should eventually be released with `delete[]`. Failing to release memory can cause a **memory leak**.
+
+After deleting the array, do not use the pointer to access the released memory.
+
+### Array of pointers
+
+An **array of pointers** is an array in which each element is itself a pointer.
+
+```cpp
+int *pointerArray[3];
+pointerArray[0] = new int[3];
+```
+
+Here, `pointerArray` contains three pointer elements. The first pointer is assigned the address of a dynamically allocated integer array.
+
+The allocated memory must be released:
+
+```cpp
+delete[] pointerArray[0];
+```
+
+### Dynamic 2D array using pointers
+
+```cpp
+int **dynamicArray;
+dynamicArray = new int*[4];
+
+for (int i = 0; i < 4; i++) {
+    dynamicArray[i] = new int[3];
+}
+```
+
+This creates:
+- An outer array containing 4 pointers.
+- Four separate inner arrays, each containing 3 integers.
+
+To release all the memory:
+
+```cpp
+for (int i = 0; i < 4; i++) {
+    delete[] dynamicArray[i];
+}
+
+delete[] dynamicArray;
+```
+
+Delete each inner array first, then delete the outer array.
+
+### Pointers to structures
+
+```cpp
+struct Person {
+    char name[20];
+    int votes;
+    int position;
+};
+
+Person person1;
+Person *p = &person1;
+
+p->votes = 50;
+```
+
+The arrow operator `->` accesses a structure member through a pointer.
+
+The expression `p->votes` is equivalent to `(*p).votes`.
+
+## 12. Structures
+
+A **structure**, declared with `struct`, groups multiple variables that may have different data types under one type name.
+
+```cpp
+struct Person {
+    char name[20];
+    int votes;
+    int position;
+    int arrival;
+    int working;
+    int birthday;
 };
 ```
 
-This defines a new type called `Student` with three members: `name`, `age`, and `grade`. The semicolon after the closing brace is required.
-
-## 15.1 Creating and using a structure variable
+Create a structure variable:
 
 ```cpp
-Student student1;
-student1.name = "Alex";
-student1.age = 18;
-student1.grade = 87.5;
-
-cout << student1.name << endl;
-cout << student1.age << endl;
-cout << student1.grade << endl;
+Person person1;
+person1.votes = 50;
 ```
 
-Use the dot operator (`.`) to access or change a member of a structure variable.
+Use the dot operator `.` to access a member through a normal structure variable.
 
-## 15.2 Initialising a structure when declaring it
+Use the arrow operator `->` to access a member through a pointer to a structure.
 
-You can also provide the member values when creating the variable:
+## 13. Vectors
+
+A **vector** is a dynamic array provided by the C++ Standard Library. Unlike a built-in array, a vector can grow or shrink while the program runs.
+
+Include the `<vector>` header:
 
 ```cpp
-Student student2 = {"Jamie", 19, 91.0};
-cout << student2.name;
+#include <vector>
 ```
 
-The values are assigned in the order the members are declared: `name`, then `age`, then `grade`.
-
-A structure definition creates a type. It does not, by itself, create a student variable. You create variables such as `student1` or `student2` using that type.
-
----
-
-# 16. Vectors
-
-A `vector` is a sequence container that can grow or shrink in size. The code includes `<vector>` and creates a vector of strings:
+### Creating a vector and adding elements
 
 ```cpp
-vector<string> namelist;
-namelist.push_back("hi1");
-namelist.push_back("hi2");
-namelist.push_back("hi3");
+vector<string> names;
+
+names.push_back("hi3");
+names.push_back("hi2");
+names.push_back("hi1");
 ```
 
-`push_back()` adds an element to the end of the vector.
+`push_back()` adds a new element to the end of the vector.
 
-You can access elements by index:
+### Sorting a vector
 
 ```cpp
-cout << namelist[0];  // hi1
-cout << namelist[1];  // hi2
-cout << namelist[2];  // hi3
+sort(names.begin(), names.end());
 ```
 
-The valid indexes here are `0`, `1`, and `2`. The loop in the uploaded code uses `i <= 3`, which attempts to access `namelist[3]`, outside the valid range. Use `i < namelist.size()` instead:
+- `begin()` returns an iterator to the first element.
+- `end()` returns an iterator to the position just after the last element.
+- `sort()` sorts the elements in ascending order by default.
+
+### Removing the last element
 
 ```cpp
-for (int i = 0; i < namelist.size(); i++)
-{
-    cout << namelist[i] << endl;
+names.pop_back();
+```
+
+`pop_back()` removes the last element. The vector should not be empty when this is called.
+
+### Getting the vector size
+
+```cpp
+int vectorSize = names.size();
+```
+
+`size()` returns the number of elements currently stored.
+
+### Accessing vector elements
+
+```cpp
+for (int i = 0; i < names.size(); i++) {
+    string currentName = names[i];
 }
 ```
 
-A `vector` can also report its number of elements using `.size()`:
+Like arrays, vector indexes start at 0.
+
+### Finding the minimum and maximum
 
 ```cpp
-cout << namelist.size();
+if (!names.empty()) {
+    string minimum = *min_element(names.begin(), names.end());
+    string maximum = *max_element(names.begin(), names.end());
+}
 ```
 
-## 16.1 Removing the last element with `pop_back()`
+- `min_element()` returns an iterator pointing to the smallest element.
+- `max_element()` returns an iterator pointing to the largest element.
+- `*` dereferences the iterator to obtain the element itself.
+- `empty()` checks whether the vector contains zero elements.
+- `!` means NOT, so `!names.empty()` means the vector is not empty.
 
-```cpp
-namelist.pop_back();
-```
+For strings, the ordering is lexicographical, based on character ordering.
 
-`pop_back()` removes the final element. In the example, the vector initially contains `"hi1"`, `"hi2"`, and `"hi3"`. After `pop_back()`, it contains only `"hi1"` and `"hi2"`.
+## 14. File Manipulation
 
-Do not call `pop_back()` on an empty vector.
+C++ uses **file streams** to read from and write to files. The `<fstream>` header provides the main file-stream types.
 
-## 16.2 Iterators and common algorithms
+| Type | Purpose |
+|---|---|
+| `ofstream` | Output file stream. Used to write to files. |
+| `ifstream` | Input file stream. Used to read from files. |
+| `fstream` | File stream that can support both reading and writing. |
 
-The code includes `<algorithm>`, which provides algorithms such as `sort()`, `min_element()`, and `max_element()`.
-
-For a vector of numbers:
-
-```cpp
-vector<int> numbers = {5, 2, 8, 1};
-
-sort(numbers.begin(), numbers.end());
-
-cout << numbers[0];  // 1
-```
-
-- `begin()` refers to the first element.
-- `end()` refers to the position just after the last element. It is used as the end boundary and should not be dereferenced.
-- `sort(numbers.begin(), numbers.end())` sorts the elements in ascending order.
-- `min_element(numbers.begin(), numbers.end())` returns an iterator to the smallest element.
-- `max_element(numbers.begin(), numbers.end())` returns an iterator to the largest element.
-
-To print the minimum or maximum value, dereference the iterator:
-
-```cpp
-cout << *min_element(numbers.begin(), numbers.end());
-cout << *max_element(numbers.begin(), numbers.end());
-```
-
-These algorithms compare the elements, so the element type must support the required comparison. For an empty vector, do not dereference the result of `min_element()` or `max_element()`.
-
----
-
-# 17. File Manipulation
-
-The code includes `<fstream>`, which provides file streams.
-
-## 17.1 Writing to a file
+### Writing to a text file
 
 ```cpp
 ofstream file("GFG.txt");
-file << "Welcome to GeeksforGeeks.";
-file.close();
+
+if (file.is_open()) {
+    file << "Welcome to GeeksforGeeks.";
+    file.close();
+}
 ```
 
-- `ofstream` opens a file for output.
-- If the file does not exist, it is usually created.
-- Opening an existing file this way normally truncates its previous contents.
+- `ofstream` creates an output file stream.
+- The filename specifies which file to open.
+- `is_open()` checks whether the file was opened successfully.
+- `<<` writes data into the file.
 - `close()` closes the file.
 
-The file path is interpreted relative to the program's working directory unless a path is supplied.
+Opening an existing file with a normal `ofstream` generally replaces its previous contents.
 
-## 17.2 Reading from a file
+### Reading a text file
 
 ```cpp
-ifstream fileread("tutorial.txt");
+ifstream file("tutorial.txt");
+string line;
 
-string fileline;
-while (getline(fileread, fileline))
-{
-    cout << fileline << endl;
+if (file.is_open()) {
+    while (getline(file, line)) {
+        // Process the current line
+    }
+
+    file.close();
 }
-
-fileread.close();
 ```
 
-`ifstream` opens a file for input. `getline()` reads one line at a time. Checking the result of `getline()` in the loop is safer than using `while (!fileread.eof())`, because the read can fail before the end-of-file flag is set.
+`getline(file, line)` reads one complete line from the file and stores it in `line`.
 
-If the file cannot be opened, reading will fail, so check `if (fileread.is_open())` or `if (fileread)` when you need to handle errors.
+The loop continues until there are no more lines to read.
 
-## 17.3 Appending to a file
+### Appending to a file
 
-Use `ios::app` to append content to the end of a file:
+**Appending** means adding new content to the end of an existing file while preserving its previous contents.
 
 ```cpp
 ofstream file("GFG.txt", ios::app);
-file << endl << "新的一行" << endl;
-file.close();
+
+if (file.is_open()) {
+    file << endl << "new line" << endl;
+    file.close();
+}
 ```
 
-In the uploaded code, `file.open("GFG.txt", ios::app);` reuses the earlier `ofstream file` object after it was closed. That is valid.
+`ios::app` opens the file in append mode. New output is written at the end.
 
-## 17.4 Writing binary data
+### Binary files
+
+A **text file** stores data in a human-readable text representation. A **binary file** stores data as bytes, using the in-memory representation written by the program.
+
+Binary files are useful for storing data in a compact form or preserving particular byte representations.
+
+#### Writing binary data
 
 ```cpp
-int binary_inp = 33;
+int input = 33;
 
 ofstream fout("data.bin", ios::binary);
-fout.write((char *)&binary_inp, sizeof(binary_inp));
-fout.close();
+
+if (fout.is_open()) {
+    fout.write(
+        reinterpret_cast<char *>(&input),
+        sizeof(input)
+    );
+
+    fout.close();
+}
 ```
 
-`write()` writes raw bytes from the memory address of `binary_inp`. `sizeof(binary_inp)` specifies how many bytes to write.
+Understand each part:
 
-## 17.5 Reading binary data
+- `ios::binary` opens the file in binary mode.
+- `&input` obtains the memory address of the integer.
+- `reinterpret_cast<char *>` treats that address as a pointer to bytes (`char`).
+- `sizeof(input)` gives the number of bytes occupied by the integer.
+- `write()` writes the specified number of bytes to the file.
+
+The file receives the bytes representing the integer. It does not receive the readable characters `"33"`.
+
+#### Reading binary data
 
 ```cpp
-int binary_out;
+int output = 0;
 
 ifstream fin("data.bin", ios::binary);
-fin.read((char *)&binary_out, sizeof(binary_out));
-cout << binary_out;
-fin.close();
+
+if (fin.is_open()) {
+    if (fin.read(
+            reinterpret_cast<char *>(&output),
+            sizeof(output)
+        )) {
+        // Binary data was successfully read
+    }
+
+    fin.close();
+}
 ```
 
-( if the value is not in binary, you might need to reinterpret_cast<char*>, refer to 14.7 for more information)
+- `read()` reads a specified number of bytes from the file.
+- The bytes are placed into the memory occupied by `output`.
+- The `if` checks whether the read operation succeeded.
 
-If the write and read both succeed on a compatible system, this outputs `33`.
+**Important:** This simple example writes and reads an integer using the same program environment. Binary formats can depend on details such as data type size, byte order, and representation. For portable file formats, define the format explicitly.
 
-Raw binary representations of integers can vary across systems due to differences such as byte order and integer representation. This example is suitable for demonstrating binary file operations within a compatible environment.
+## 15. Stringstream
 
----
+A **stringstream** allows you to treat a string like an input or output stream. It is useful for extracting values from a string or building a string from different values.
 
-# 18. `stringstream` and String Splitting
+Include `<sstream>`.
 
-`stringstream` allows a string to be treated as an input/output stream. It is commonly used to:
-
-- parse numbers from a string
-- split words by spaces
-- split strings by a chosen delimiter together with `getline()`
-
-Include the header:
+### Extracting several values from a string
 
 ```cpp
-#include <sstream>
-
 string text = "18 3.14 Hello";
-
 stringstream ss(text);
 
 int age;
@@ -1067,104 +837,225 @@ double pi;
 string word;
 
 ss >> age >> pi >> word;
-
 ```
 
-Besides that, you can also use stringstream to split between commas
-```
-cout << age << endl;   // 18
-cout << pi << endl;    // 3.14
-cout << word << endl;  // Hello
+The stream extracts values in order:
+- `age` receives `18`.
+- `pi` receives `3.14`.
+- `word` receives `"Hello"`.
 
-string exampleSentence = "Apple,Banana,Orange,Grape";
+The extraction operator `>>` reads each value and moves past the whitespace separating them.
 
-istringstream iss(exampleSentence);
+### Splitting a string using a delimiter
+
+A **delimiter** is a character used to separate pieces of data.
+
+```cpp
+string sentence = "Apple,Banana,Orange,Grape";
+istringstream iss(sentence);
 
 string fruit;
 
-while (getline(iss, fruit, ','))
-{
-    cout << fruit << endl;
+while (getline(iss, fruit, ',')) {
+    // Process each fruit
 }
-
 ```
 
----
+The third argument `','` tells `getline()` to stop reading at each comma.
 
-# Quick Summary
+The loop extracts:
+1. `Apple`
+2. `Banana`
+3. `Orange`
+4. `Grape`
 
-| Concept | Syntax / Example |
+### Using `continue` and `break`
+
+```cpp
+while (getline(iss, fruit, ',')) {
+    if (fruit == "Apple") {
+        continue;
+    }
+
+    if (fruit == "Banana") {
+        break;
+    }
+}
+```
+
+- When `fruit` is `"Apple"`, `continue` skips the remaining statements in that iteration.
+- When `fruit` is `"Banana"`, `break` exits the loop completely.
+
+## 16. Algorithms
+
+An **algorithm** is a sequence of steps used to solve a problem. The reference code demonstrates Bubble Sort and Binary Search.
+
+### Bubble Sort
+
+**Bubble Sort** sorts an array by repeatedly comparing adjacent elements and swapping them if they are in the wrong order.
+
+```cpp
+int numbers[5] = {8, 4, 7, 9, 3};
+int size = sizeof(numbers) / sizeof(numbers[0]);
+
+for (int i = 0; i < size - 1; i++) {
+    for (int j = 0; j < size - 1 - i; j++) {
+        if (numbers[j] > numbers[j + 1]) {
+            int temp = numbers[j];
+            numbers[j] = numbers[j + 1];
+            numbers[j + 1] = temp;
+        }
+    }
+}
+```
+
+#### How it works
+
+1. The outer loop controls how many passes are made.
+2. The inner loop compares neighbouring elements.
+3. If the left element is larger than the right element, they are swapped.
+4. After each pass, the largest unsorted element has moved to its correct position at the end.
+5. The inner loop becomes shorter because the final positions are already sorted.
+
+The `temp` variable temporarily stores one value so that the two values can be swapped without losing either one.
+
+For the example array, the final result is:
+
+```text
+3, 4, 7, 8, 9
+```
+
+Bubble Sort has \(O(n^2)\) time complexity in its usual implementation.
+
+### Binary Search
+
+**Binary Search** finds a target value in a sorted array by repeatedly checking the middle element and discarding half of the remaining search range.
+
+**Requirement:** The array must already be sorted.
+
+```cpp
+int low = 0;
+int high = 4;
+int key = 8;
+
+while (low <= high) {
+    int middle = (low + high) / 2;
+
+    if (key == numbers[middle]) {
+        // Target found at index middle
+        break;
+    }
+    else if (key < numbers[middle]) {
+        high = middle - 1;
+    }
+    else {
+        low = middle + 1;
+    }
+}
+```
+
+#### Meaning of the variables
+
+| Variable | Explanation |
 |---|---|
-| Output | `cout << "Hello";` |
-| New line | `endl` |
-| Input | `cin >> variable;` |
-| Integer | `int x = 10;` |
-| Decimal | `double x = 3.14;` |
-| Character | `char x = 'A';` |
-| String | `string x = "Hello";` |
-| Boolean | `bool x = true;` |
-| Assignment | `x = 10;` |
-| Add and assign | `x += 1;` |
-| Equality comparison | `x == 10` |
-| If statement | `if (condition)` |
-| String length | `str.length()` |
-| String character | `str[0]` |
-| Substring | `str.substr(0, 3)` |
-| For loop | `for (int i = 0; i < n; i++)` |
-| While loop | `while (condition)` |
-| Array | `int arr[5];` |
-| Array element | `arr[0]` |
-| Built-in array element count | `sizeof(arr) / sizeof(arr[0])` |
-| 2D array | `int arr[2][4];` |
-| Function call | `Squared(22)` |
-| Local variable | Declared inside a function or block |
-| Global variable | Declared outside functions |
-| Pointer address | `&variable` |
-| Dereference pointer | `*pointer` |
-| Structure | `struct Student { string name; int age; };` |
-| Structure member | `student.name` |
-| Vector | `vector<string> names;` |
-| Add to vector | `names.push_back("Alice");` |
-| Vector size | `names.size()` |
-| Write file | `ofstream file("name.txt");` |
-| Read file | `ifstream file("name.txt");` |
-| Append to file | `ofstream file("name.txt", ios::app);` |
+| `low` | The lowest index currently being searched. |
+| `high` | The highest index currently being searched. |
+| `middle` | The middle index of the current search range. |
+| `key` | The value that the algorithm is trying to find. |
+
+#### How it works
+
+1. Calculate the middle index.
+2. Compare the middle element with the target.
+3. If they are equal, the target has been found.
+4. If the target is smaller, search the left half by updating `high`.
+5. If the target is larger, search the right half by updating `low`.
+6. Continue until the target is found or `low > high`.
+
+Binary Search has \(O(\log n)\) time complexity.
+
+**Exam reminder:** Keep track of indexes carefully. If an array contains 5 elements, its indexes are 0 to 4.
 
 ---
 
-# Basic Example Combining Several Concepts
+## 17. Quick Vocabulary Reference
+
+| Word | Meaning |
+|---|---|
+| Variable | A named location used to store a value. |
+| Data type | Defines the kind of data a variable can hold. |
+| Assignment | Giving a value to a variable. |
+| Condition | An expression evaluated as true or false. |
+| Iteration | One repetition of a loop. |
+| Index | The position of an element in an array or vector. |
+| Element | One individual value stored in an array or vector. |
+| Function | A named block of code that performs a task. |
+| Parameter | A variable listed in a function definition. |
+| Argument | A value passed into a function call. |
+| Return value | The value sent back by a function. |
+| Scope | The part of a program where a name can be accessed. |
+| Global variable | A variable declared outside functions. |
+| Local variable | A variable declared inside a function or block. |
+| Address | The location of data in memory. |
+| Pointer | A variable that stores a memory address. |
+| Dereference | Access the value stored at the address held by a pointer. |
+| Dynamic memory | Memory requested while the program is running. |
+| Memory leak | Dynamically allocated memory that is no longer needed but has not been released. |
+| Structure | A user-defined type that groups related variables. |
+| Vector | A resizable array from the C++ Standard Library. |
+| Iterator | An object used to refer to an element or position in a container. |
+| File stream | A stream used to read from or write to a file. |
+| Append | Add new data to the end of a file. |
+| Binary file | A file containing data stored as bytes. |
+| Stringstream | A stream that reads from or writes to a string. |
+| Delimiter | A character that separates pieces of data. |
+| Algorithm | A defined sequence of steps for solving a problem. |
+| Sorting | Arranging data in a particular order. |
+| Searching | Finding a target value in a collection of data. |
+
+## 18. Header Files Used in the Reference
+
+A **header file** provides declarations for library features used by a program.
+
+| Header | Main use in this reference |
+|---|---|
+| `<iostream>` | Console input and output using `cin` and `cout`. |
+| `<fstream>` | Reading and writing files. |
+| `<vector>` | Using vectors. |
+| `<string>` | Using the `string` type. |
+| `<cstring>` | C-style memory and string functions such as `memset()`. |
+| `<algorithm>` | Algorithms such as `sort()`, `min_element()`, and `max_element()`. |
+| `<sstream>` | String streams such as `stringstream` and `istringstream`. |
+
+Example:
 
 ```cpp
 #include <iostream>
 #include <string>
+#include <vector>
+#include <algorithm>
+
 using namespace std;
-
-int main()
-{
-    string name;
-    int age;
-
-    cout << "Enter your name: ";
-    cin >> name;
-
-    cout << "Enter your age: ";
-    cin >> age;
-
-    if (age >= 18)
-    {
-        cout << name << " is an adult." << endl;
-    }
-    else
-    {
-        cout << name << " is not an adult yet." << endl;
-    }
-
-    return 0;
-}
 ```
 
-This example combines variables, `string`, `int`, `cin`, `cout`, comparisons, and `if-else`. Note that `cin >> name` reads only up to the next whitespace, so a full name containing spaces would need a different input approach.
+`using namespace std;` allows standard-library names such as `cout`, `string`, and `vector` to be written without the `std::` prefix. In larger projects, writing `std::cout` and `std::string` explicitly can help avoid naming conflicts.
 
 ---
 
-These notes cover the topics introduced in `tutorial.cpp`: console input/output, variables, comparisons, strings, characters and ASCII, loops, arrays, `memset()`, functions, variable scope, pointers and pointer-based modification, vectors and common algorithms, and text and binary file operations.
+## 19. Important Things to Check Before an Exam
+
+- [ ] Know the difference between `=` and `==`.
+- [ ] Remember that array and string indexes start at 0.
+- [ ] Know when to use `for` loops and `while` loops.
+- [ ] Understand the difference between `break` and `continue`.
+- [ ] Know how to define, call, and return values from functions.
+- [ ] Understand local and global variable scope.
+- [ ] Understand the difference between a pointer and the value it points to.
+- [ ] Know the difference between `&` (address-of) and `*` (dereference, or pointer declaration depending on context).
+- [ ] Release dynamically allocated arrays using `delete[]`.
+- [ ] Know how to access structure members using `.` and `->`.
+- [ ] Know common vector operations such as `push_back()`, `pop_back()`, `size()`, and `sort()`.
+- [ ] Understand the difference between `ofstream` and `ifstream`.
+- [ ] Understand the purpose of `ios::app` and `ios::binary`.
+- [ ] Know how `getline()` works with a delimiter.
+- [ ] Remember that Binary Search requires sorted data.
