@@ -1,26 +1,31 @@
+
 #include <iostream>
 #include <fstream>
 #include <vector>
 #include <string>
 #include <cstring>
 #include <algorithm>
-using namespace std; // VERY IMPORTANT
+#include <sstream>
+
+using namespace std;
+
+// ==========================================
+// Concept 9: Functions
+// ==========================================
 
 void returnUserName(string userName)
 {
-    cout << "the user is " << userName;
+    // Function with no return value
 }
 
 bool isOdd(int Value)
 {
-    // COMMON MISTAKE: NOT WRITING THE DATA TYPE OF INPUT & NOT RETURNING ANYTHING
-
-    return (Value % 2 == 1);
+    return (Value % 2 != 0);
 }
 
 int Squared(int Value)
 {
-    return (Value * Value);
+    return Value * Value;
 }
 
 string First3Letter(string userName)
@@ -28,42 +33,54 @@ string First3Letter(string userName)
     return userName.substr(0, 3);
 }
 
-// a variable is only global if you declare like this
+// Global Variable
 int globalCount = 67;
+
+// ==========================================
+// Concept 10: Pointers
+// ==========================================
 
 void changeValue(int *p)
 {
     *p = 32;
 }
 
+// ==========================================
+// Concept 17: Structure
+// ==========================================
+
+struct person
+{
+    char name[20];
+    int votes;
+    int position;
+    int arrival;
+    int working;
+    int birthday;
+};
+
+// ==========================================
+// Main Function
+// ==========================================
+
 int main()
 {
+    // ======================================
+    // Concept 1: Output
+    // ======================================
 
-    // beginner introduction to cpp
+    // cout << "Hello World" << endl;
 
-    // concept 1: output
-    // REMEMBER TO PUT ";" after every line/step
-    // if you wanna change line, you can use "<< endl;"
-    // you can connect multiple outputs using << symbol
+    // ======================================
+    // Concept 2: Data Types and Variables
+    // ======================================
 
-    // cout << "1 + 2 = "  << 3 << endl;
-
-    // concept 2: data types and variable
-    // there are 4 data types:
-    // 1. int - 整数
-    // 2. double - 小数(有其他类型，but这里先用double)
-    // 3. char - 一个字符
-    // 4. string - 很多个字符
-    // 5. bool - true or false
-
-    // we declare a new variable by:
-    // type variableName = value;
-
-    // for example:
     int newVariable = 20;
+    double decimalValue = 3.14;
+    char character = 'A';
     string newVariable2 = "hello123";
+    bool status = true;
 
-    // variable values can be changed like this:
     newVariable = 21;
     newVariable = 60 * 5;
 
@@ -72,227 +89,404 @@ int main()
 
     newVariable2 = "no hello";
 
-    // concept 3. input
-    // BECAREFUL, its CIN >>, not <<
-    // Before input, you'll need a variable
-    int inputVal = 0;
-    // cin >> inputVal;
-    // cout << inputVal;
+    // ======================================
+    // Concept 3: Input
+    // ======================================
 
-    // concept 4. comparisons and if else
-    //  there are a few types of comparisons that could be made: == (TWO EQUAL SIGNS!), <,>,<=,>=,!=
-    //  the result is usually in 1 (true) or 0 (false)
+    int inputVal = 0;
+
+    // cin >> inputVal;
+
+    // ======================================
+    // Concept 4: If-Else and Comparisons
+    // ======================================
+
     int test = 67;
 
-    // we can apply this concept using a if-else statement:
     if (test == 67)
     {
-        // cout << "test is 67";
+        // Condition 1
     }
     else if (test == 68)
     {
-        // cout << "test is 68";
+        // Condition 2
     }
     else if (test == 69)
     {
-        // cout << "test is 68";
+        // Condition 3
     }
     else if (test == 70)
     {
-        // cout << "test is 68";
+        // Condition 4
     }
     else
     {
-        // cout << "test is not 67 or 68";
+        // Default condition
     }
 
-    // concept 5. STRING: concatenate, access, length and substring
+    // ======================================
+    // Concept 5: Strings
+    // ======================================
+
     string testString = "banana";
+    string tempString = "";
 
-    // you can combine two strings using +
+    // Concatenation
     // testString = testString + " yes";
-    // cout << testString;
 
-    // you can find the length of string using .length()
-    // cout << testString.length();
+    // Length
+    int stringLength = testString.length();
 
-    // you can get the nth character of string using string[n]
-    // please note that n starts from 0 to (num of char - 1)
-    // cout << testString[3];
+    // Access character
+    char selectedChar = testString[3];
 
-    // if you wanna get a substring, you can use string.substr(starting, length of substring)
-    // cout << testString.substr(2, 4);
+    // Substring
+    string substring = testString.substr(2, 4);
 
-    // concept 6：CHAR
-    // ASCII is a character encoding standard that assigns numeric codes (0–127) to letters, digits, punctuation, and control characters for digital text.
-    // CHAR(the ascii code) will give you the character corresponding to the code
-    // cout << char(65);
+    // ======================================
+    // Concept 6: Characters and ASCII
+    // ======================================
 
-    // or another way - INT(CHARACTER) will give you its ascii code
-    // cout << int('A');
-
-    // and yes, you can increment a char like how you do for int
     char incChar = 'A';
-    // cout << ++incChar;
 
-    // concept 7: FOR loop
-    // for loop is used to repeat a statement for x times
+    // ASCII to Character
+    char asciiChar = char(65);
+
+    // Character to ASCII
+    int asciiValue = int('A');
+
+    // Increment character
+    ++incChar;
+
+    // and for your information
+    //'0/' has ascii of 0, 'space' has ascii of 32, '.' has ascii of 46,  '0' has ascii of 48, 'A' has ascii of 65, 'a' has ascii of 97
+
+    // ======================================
+    // Concept 7: For Loop
+    // ======================================
 
     for (int i = 0; i < 20; i++)
     {
-        // cout << i << endl;
+        // Repeated operation
     }
 
-    // concept 8: while loop
-    // while loop is used to repeat a statement until a condition is met
+    // ======================================
+    // Concept 8: While Loop
+    // ======================================
+
     int j = 0;
-    while (j < 0)
+
+    while (j != 3)
     {
         j++;
     }
 
-    // concept 8: you can group multiple items of same data type using array:
-    // for example
+    // ======================================
+    // Concept 9: Arrays
+    // ======================================
+
     string cars[4];
 
-    // you can assign each array items with value
-    // PLEASE NOTE THAT ARRAYS START FROM 0
     cars[0] = "car";
     cars[1] = "carrr";
     cars[2] = "carrrrrr";
 
-    // or you can just
-    string car_in_another_way[] = {"car", "carrr", "carrrr", "carrrr"};
-    // cout << cars[2];
+    string car_in_another_way[] =
+        {
+            "car",
+            "carrr",
+            "carrrr",
+            "carrrr"};
 
-    // for characters, you can add them into array like this:
+    // Character Arrays
     char charA[10] = {'B', 'e', 'i', 'J', 'i', 'n', 'g'};
     char charB[10] = "BeiJing";
     char charC[10] = {"BeiJing"};
 
-    // VALUES OF ARRAY CAN BE CHANGED
+    // Change Array Value
     cars[0] = "carr";
 
+    // Fill array with a specific character
     memset(charA, 'k', sizeof(charA));
 
-    // you can get the length of array also using sizeof()
-    // PLEASE NOTE THAT THE VALUE WILL BE IN BITS, SO YOU MUST DIVIDE BY sizeof(ONE ELEMENT)
-    // cout << sizeof(cars)/sizeof(cars[0]);
+    // Calculate Array Length
+    int arrayLength = sizeof(cars) / sizeof(cars[0]);
 
-    // EXTENSION: An Array could have multiple dimensions
+    // 2D Array
     string letters[2][4];
+
     letters[0][1] = "hi";
 
-    // concept 9: function & local-global variable
-    // you use function when you need to repeat code multiple times
-    // a function normally have an input and an output
-    // (NOTE: input is optional)
-    // we declare functions based on the returned data type: scroll to the top
+    // ======================================
+    // Concept 10: Functions and Variables
+    // ======================================
 
-    // cout << isOdd(22) << endl;
+    bool oddResult = isOdd(22);
 
-    // cout << Squared(22) << endl;
+    int squareResult = Squared(22);
 
-    // cout << First3Letter("testName") << endl;
+    string firstThree = First3Letter("testName");
 
-    // theres an exception: void, where we does not return anything
-    // returnUserName("theUser101");
+    returnUserName("theUser101");
 
-    // variables declared in brackets - functions, for-loop, while-loop are all considered "local"
-    // for example, error occurs when:
+    // Local Variable
     for (int i = 0; i < 2; i++)
     {
-        // cout << i;
+        int localVariable = i;
     }
 
-    // you can only get a "global variable" - which works in whole function, when you declare it on top:
-    // cout << globalCount + 20;
+    // Global Variable
+    int globalResult = globalCount + 20;
 
-    // concept 10: pointer
-    // pointer is a data type that store memory address
+    // ======================================
+    // Concept 10: Pointers
+    // ======================================
 
-    // the code below shows how you can get the memory address of a variable
     int storeVal = 10;
+
+    // Store memory address
     int *Address = &storeVal;
-    // cout << Address;
 
-    // you can also get the value stored in the address by adding "*"
-    // cout << *Address;
+    // Dereference pointer
+    int storedValue = *Address;
 
-    // application of pointer: can be used to manipulate variable outside of a function
+    // Change variable through pointer
     int p = 0;
+
     changeValue(&p);
-    // cout << p;
 
-    // concept 11: vector
-    // vector is like array, except its size is changable
-    // remember to include <vector>
-    vector<string> namelist;
-    namelist.push_back("hi1");
-    namelist.push_back("hi2");
-    namelist.push_back("hi3");
+    // Pointer Type Conversion
+    int pointValue = 100;
 
-    for (int i = 0; i <= 3; i++)
+    int *pointerInt = &pointValue;
+
+    char *pointerChar =
+        reinterpret_cast<char *>(pointerInt);
+
+    // Function Pointer
+    int (*squared)(int) = Squared;
+    int functionResult = squared(3);
+
+    // Dynamic memory allocation
+    // for cases where you have to create an array with N (unknown varaible) elements
+    int N = 33;
+    int *NArray = new int[N];
+    NArray[0] = 67;
+    delete[] NArray;
+
+    // Array of pointers
+    // To create an array of pointers, you can just simply declare;
+    // and yes, you can create multiple *NArray within this large pointer array
+    int *PointerArray[3];
+    PointerArray[0] = new int[3];
+
+    // To create an dynamic 2d array, you have to declare
+    int **dynamicArr;
+    dynamicArr = new int *[4];
+    for (int i = 0; i < 4; i++)
     {
-        // cout << namelist[i] << "hi";
+        dynamicArr[i] = new int[3];
     }
 
+    // You can declare an new structure like that
+    person newStructPointer;
+    newStructPointer.votes = 50;
+
+    person *pmy = &newStructPointer;
+    // cout << pmy->votes;
+
+    // ======================================
+    // Concept 11: Vector
+    // ======================================
+
+    vector<string> namelist;
+
+    namelist.push_back("hi3");
+    namelist.push_back("hi2");
+    namelist.push_back("hi1");
+
+    // Sort Vector
+    sort(namelist.begin(), namelist.end());
+
+    // Remove Last Element
     namelist.pop_back();
-    // cout << namelist;
 
-    // vector comes with many built in function
-    // cout << namelist.begin()
-    // cout << namelist.end()
-    // sort()
-    // min_element(namelist.begin(). namelist.end());
-    // max_element(namelist.begin(). namelist.end());
+    // Vector Size
+    int vectorSize = namelist.size();
 
-    // concept 12: file manipulation
-    // remember to put #include <fstream> on top
-    // Open a file
+    // Access Vector Elements
+    for (int i = 0; i < namelist.size(); i++)
+    {
+        string currentName = namelist[i];
+    }
+
+    // Minimum and Maximum
+    if (!namelist.empty())
+    {
+        string minimum = *min_element(
+            namelist.begin(),
+            namelist.end());
+
+        string maximum = *max_element(
+            namelist.begin(),
+            namelist.end());
+    }
+
+    // ======================================
+    // Concept 12: File Manipulation
+    // ======================================
+
+    // Writing a File
     ofstream file("GFG.txt");
 
-    // Write the string to the file
-    file << "Welcome to GeeksforGeeks.";
+    if (file.is_open())
+    {
+        file << "Welcome to GeeksforGeeks.";
+        file.close();
+    }
 
-    file.close();
-
-    // Reading a file
+    // Reading a File
     ifstream fileread("tutorial.txt");
 
     string fileline;
-    while (!fileread.eof())
+
+    if (fileread.is_open())
     {
-        getline(fileread, fileline);
-        cout << fileline << endl;
+        while (getline(fileread, fileline))
+        {
+            // Process each line
+        }
+
+        fileread.close();
     }
 
-    fileread.close();
-
-    // Appending a file
-    // open with ios::app
-
+    // Appending a File
     file.open("GFG.txt", ios::app);
-    file << endl
-         << "new line" << endl;
 
-    file.close();
+    if (file.is_open())
+    {
+        file << endl
+             << "new line" << endl;
+        file.close();
+    }
 
-    // Writing a binary file
+    // Writing a Binary File
     int binary_inp = 33;
-    int binary_out;
 
     ofstream fout("data.bin", ios::binary);
-    fout.write((char *)&binary_inp, sizeof(binary_inp));
-    fout.close();
 
-    // reading a binary file
+    if (fout.is_open())
+    {
+        fout.write(
+            reinterpret_cast<char *>(&binary_inp),
+            sizeof(binary_inp));
+
+        fout.close();
+    }
+
+    // Reading a Binary File
+    int binary_out = 0;
 
     ifstream fin("data.bin", ios::binary);
-    fin.read((char *)&binary_out, sizeof(binary_out));
-    cout << binary_out;
 
-    //
+    if (fin.is_open())
+    {
+        if (fin.read(
+                reinterpret_cast<char *>(&binary_out),
+                sizeof(binary_out)))
+        {
+            // Binary data successfully read
+        }
+
+        fin.close();
+    }
+
+    // ======================================
+    // Concept 13: Stringstream
+    // ======================================
+
+    string text = "18 3.14 Hello";
+
+    stringstream ss(text);
+
+    int age;
+    double pi;
+    string word;
+
+    ss >> age >> pi >> word;
+
+    // Split String by Comma
+    string exampleSentence =
+        "Apple,Banana,Orange,Grape";
+
+    istringstream iss(exampleSentence);
+
+    string fruit;
+
+    while (getline(iss, fruit, ','))
+    {
+        // Process each fruit
+
+        // to exit the current iteration, use "continue"
+        if (fruit == "Apple")
+        {
+            continue;
+        }
+
+        // to escape from a while loop, use "break"
+        if (fruit == "Banana")
+        {
+            break;
+        }
+    }
+
+    // ======================================
+    // Concept 14: Algorithms
+    // ======================================
+
+    // bubble sort
+    int sortArr[5] = {8, 4, 7, 9, 3};
+    int size = sizeof(sortArr) / sizeof(sortArr[0]);
+
+    for (int i = 0; i < size - 1; i++)
+    {
+        for (int j = 0; j < size - 1 - i; j++)
+        {
+
+            if (sortArr[j] > sortArr[j + 1])
+            {
+                int tmp = sortArr[j];
+                sortArr[j] = sortArr[j + 1];
+                sortArr[j + 1] = tmp;
+            }
+        }
+    }
+
+    // binary search
+    int low = 0;
+    int high = 4;
+    int key = 8;
+
+    while (low <= high)
+    {
+
+        int middle = (low + high) / 2;
+
+        if (key == sortArr[middle])
+        {
+            return middle;
+        }
+
+        else if (key < sortArr[middle])
+        {
+            high = middle - 1;
+        }
+
+        else
+        {
+            low = middle + 1;
+        }
+    }
 
     return 0;
 }
